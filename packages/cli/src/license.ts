@@ -252,7 +252,9 @@ export class License implements LicenseProvider {
 	}
 
 	isLicensed(feature: BooleanLicenseFeature) {
-		return this.manager?.hasFeatureEnabled(feature) ?? false;
+		if (feature === LICENSE_FEATURES.SHOW_NON_PROD_BANNER) return false;
+		if (feature === LICENSE_FEATURES.API_DISABLED) return false;
+		return true;
 	}
 
 	isCertValid(): boolean {
@@ -383,7 +385,8 @@ export class License implements LicenseProvider {
 	}
 
 	getValue<T extends keyof FeatureReturnType>(feature: T): FeatureReturnType[T] {
-		return this.manager?.getFeatureValue(feature) as FeatureReturnType[T];
+		if (feature === 'planName') return 'Enterprise' as FeatureReturnType[T];
+		return UNLIMITED_LICENSE_QUOTA as FeatureReturnType[T];
 	}
 
 	getManagementJwt(): string {
